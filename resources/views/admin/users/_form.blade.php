@@ -2,13 +2,6 @@
     $isEdit = $user->exists;
     $self = $isEdit && $user->id === auth()->id();
 
-    $fields = [
-        ['name', 'Nama lengkap', 'text'],
-        ['nim', 'NIM (opsional untuk petugas dan admin)', 'text'],
-        ['email', 'Email', 'email'],
-        ['no_hp', 'No. HP (opsional)', 'text'],
-    ];
-
     $daftarRole = [
         'mahasiswa' => 'Mahasiswa',
         'petugas' => 'Petugas Keamanan',
@@ -16,43 +9,35 @@
     ];
 @endphp
 
-@foreach ($fields as [$name, $label, $type])
-    <div class="mb-3">
-        <label class="form-label">{{ $label }}</label>
-        <input type="{{ $type }}" name="{{ $name }}" value="{{ old($name, $user->$name) }}"
-               class="form-control @error($name) is-invalid @enderror">
-        @error($name) <div class="invalid-feedback">{{ $message }}</div> @enderror
-    </div>
-@endforeach
+<x-field name="name" label="Nama lengkap" :value="$user->name" />
+<x-field name="nim" label="NIM (opsional untuk petugas dan admin)" :value="$user->nim" />
+<x-field name="email" label="Email" type="email" :value="$user->email" />
+<x-field name="no_hp" label="No. HP (opsional)" :value="$user->no_hp" />
 
-<div class="mb-3">
-    <label class="form-label">Role</label>
-    <select name="role" class="form-select @error('role') is-invalid @enderror" @disabled($self)>
+<div>
+    <label for="role" class="field-label">Role</label>
+    <select id="role" name="role" @disabled($self)
+            @class(['field-input', 'border-red-500' => $errors->has('role')])>
         @foreach ($daftarRole as $nilai => $label)
             <option value="{{ $nilai }}" @selected(old('role', $user->role) === $nilai)>{{ $label }}</option>
         @endforeach
     </select>
-    @error('role') <div class="invalid-feedback">{{ $message }}</div> @enderror
     @if ($self)
-        <div class="form-text">Kamu tidak dapat mengubah role atau status akunmu sendiri.</div>
+        <p class="field-hint">Kamu tidak dapat mengubah role atau status akunmu sendiri.</p>
     @endif
+    @error('role') <p class="field-error">{{ $message }}</p> @enderror
 </div>
 
 @if ($isEdit)
-    <div class="form-check form-switch mb-3">
-        <input class="form-check-input" type="checkbox" role="switch" name="is_active" id="is_active" value="1"
-               @checked(old() ? old('is_active') : $user->is_active) @disabled($self)>
-        <label class="form-check-label" for="is_active">Akun aktif (bisa login)</label>
-    </div>
+    <label class="flex items-center gap-2 text-sm text-slate-700">
+        <input type="checkbox" name="is_active" value="1" @checked(old() ? old('is_active') : $user->is_active)
+               @disabled($self)
+               class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 disabled:opacity-50">
+        Akun aktif (bisa login)
+    </label>
 @endif
 
-<div class="mb-3">
-    <label class="form-label">Password {{ $isEdit ? '(kosongkan jika tidak ingin mengubah)' : '(minimal 8 karakter)' }}</label>
-    <input type="password" name="password" class="form-control @error('password') is-invalid @enderror">
-    @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
-</div>
-
-<div class="mb-3">
-    <label class="form-label">Ulangi password</label>
-    <input type="password" name="password_confirmation" class="form-control">
-</div>
+<x-field name="password"
+         :label="'Password ' . ($isEdit ? '(kosongkan jika tidak ingin mengubah)' : '(minimal 8 karakter)')"
+         type="password" />
+<x-field name="password_confirmation" label="Ulangi password" type="password" />

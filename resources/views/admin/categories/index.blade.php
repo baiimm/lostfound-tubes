@@ -3,51 +3,52 @@
 @section('title', 'Kelola Kategori')
 
 @section('content')
-<h4 class="mb-3">Kelola Kategori Barang</h4>
+<h1 class="mb-6 text-2xl font-semibold">Kelola Kategori Barang</h1>
 
-<form method="POST" action="{{ route('admin.categories.store') }}" class="card shadow-sm mb-3">
+<form method="POST" action="{{ route('admin.categories.store') }}" class="card mb-6 p-5">
     @csrf
-    <div class="card-body">
-        <label class="form-label">Tambah kategori baru</label>
-        <div class="input-group">
-            <input type="text" name="nama_kategori" value="{{ old('nama_kategori') }}"
-                   class="form-control @error('nama_kategori') is-invalid @enderror"
-                   placeholder="Contoh: Buku & Alat Tulis">
-            <button class="btn btn-primary">Tambah</button>
-            @error('nama_kategori') <div class="invalid-feedback">{{ $message }}</div> @enderror
-        </div>
+
+    <label for="nama_kategori" class="field-label">Tambah kategori baru</label>
+    <div class="flex gap-2">
+        <input type="text" id="nama_kategori" name="nama_kategori" value="{{ old('nama_kategori') }}"
+               placeholder="Contoh: Buku &amp; Alat Tulis"
+               @class(['field-input', 'border-red-500' => $errors->has('nama_kategori')])>
+        <button class="btn btn-primary shrink-0">Tambah</button>
     </div>
+    @error('nama_kategori') <p class="field-error">{{ $message }}</p> @enderror
 </form>
 
-<div class="card shadow-sm">
-    <div class="table-responsive">
-        <table class="table align-middle mb-0">
-            <thead class="table-light">
+<div class="card overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200">
+            <thead class="bg-slate-50">
                 <tr>
-                    <th>Nama kategori</th>
-                    <th class="text-center">Jumlah laporan</th>
-                    <th></th>
+                    <th class="th">Nama kategori</th>
+                    <th class="th text-center">Jumlah laporan</th>
+                    <th class="th"></th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-slate-100">
                 @forelse ($categories as $kategori)
                     <tr>
-                        <td class="fw-semibold">{{ $kategori->nama_kategori }}</td>
-                        <td class="text-center">{{ $kategori->items_count }}</td>
-                        <td class="text-end text-nowrap">
-                            <a href="{{ route('admin.categories.edit', $kategori) }}" class="btn btn-sm btn-outline-primary">Ubah</a>
+                        <td class="td font-semibold">{{ $kategori->nama_kategori }}</td>
+                        <td class="td text-center">{{ $kategori->items_count }}</td>
+                        <td class="td whitespace-nowrap">
+                            <div class="flex items-center justify-end gap-2">
+                                <a href="{{ route('admin.categories.edit', $kategori) }}" class="btn btn-outline-primary btn-sm">Ubah</a>
 
-                            <form method="POST" action="{{ route('admin.categories.destroy', $kategori) }}" class="d-inline"
-                                  onsubmit="return confirm('Hapus kategori {{ e($kategori->nama_kategori) }}?')">
-                                @csrf
-                                @method('DELETE')
-                                <button class="btn btn-sm btn-outline-danger">Hapus</button>
-                            </form>
+                                <form method="POST" action="{{ route('admin.categories.destroy', $kategori) }}"
+                                      onsubmit="return confirm('Hapus kategori {{ e($kategori->nama_kategori) }}?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-outline-danger btn-sm">Hapus</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="3" class="text-center text-muted py-4">Belum ada kategori.</td>
+                        <td colspan="3" class="px-4 py-10 text-center text-sm text-slate-500">Belum ada kategori.</td>
                     </tr>
                 @endforelse
             </tbody>

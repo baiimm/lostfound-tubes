@@ -10,91 +10,68 @@
 @section('title', $judul)
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-lg-7">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h4 class="mb-3">{{ $judul }}</h4>
+<div class="mx-auto max-w-2xl">
+    <div class="card p-6 sm:p-8">
+        <h1 class="mb-6 text-2xl font-semibold">{{ $judul }}</h1>
 
-                <form method="POST" action="{{ route('items.update', $item) }}" enctype="multipart/form-data">
-                    @csrf
-                    @method('PUT')
+        <form method="POST" action="{{ route('items.update', $item) }}" enctype="multipart/form-data" class="space-y-4">
+            @csrf
+            @method('PUT')
 
-                    <div class="mb-3">
-                        <label class="form-label">Nama barang</label>
-                        <input type="text" name="nama_barang" value="{{ old('nama_barang', $item->nama_barang) }}"
-                               class="form-control @error('nama_barang') is-invalid @enderror">
-                        @error('nama_barang') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
+            <x-field name="nama_barang" label="Nama barang" :value="$item->nama_barang" />
 
-                    <div class="mb-3">
-                        <label class="form-label">Kategori</label>
-                        <select name="category_id" class="form-select @error('category_id') is-invalid @enderror">
-                            @foreach ($categories as $kategori)
-                                <option value="{{ $kategori->id }}"
-                                        @selected(old('category_id', $item->category_id) == $kategori->id)>
-                                    {{ $kategori->nama_kategori }}
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('category_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Deskripsi / ciri-ciri</label>
-                        <textarea name="deskripsi" rows="4"
-                                  class="form-control @error('deskripsi') is-invalid @enderror">{{ old('deskripsi', $item->deskripsi) }}</textarea>
-                        @error('deskripsi') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">{{ $labelLokasi }}</label>
-                        <input type="text" name="lokasi" value="{{ old('lokasi', $item->lokasi) }}"
-                               class="form-control @error('lokasi') is-invalid @enderror">
-                        @error('lokasi') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">{{ $labelTanggal }}</label>
-                        <input type="date" name="tanggal_kejadian"
-                               value="{{ old('tanggal_kejadian', $item->tanggal_kejadian->toDateString()) }}"
-                               max="{{ now()->toDateString() }}"
-                               class="form-control @error('tanggal_kejadian') is-invalid @enderror">
-                        @error('tanggal_kejadian') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Foto</label>
-
-                        @if ($item->foto)
-                            <div class="mb-2">
-                                <img src="{{ asset('storage/' . $item->foto) }}" alt="Foto saat ini"
-                                     class="img-thumbnail" style="max-height: 160px">
-                                <div class="form-check mt-2">
-                                    <input class="form-check-input" type="checkbox" name="hapus_foto" id="hapus_foto" value="1"
-                                           @checked(old('hapus_foto'))>
-                                    <label class="form-check-label" for="hapus_foto">Hapus foto saat ini</label>
-                                </div>
-                            </div>
-                        @endif
-
-                        <input type="file" name="foto" id="foto" accept="image/png,image/jpeg"
-                               class="form-control @error('foto') is-invalid @enderror">
-                        <div class="form-text">
-                            {{ $item->foto ? 'Pilih file baru untuk mengganti foto.' : 'Opsional.' }}
-                            JPG atau PNG, maksimal 5 MB.
-                        </div>
-                        @error('foto') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                        <img id="preview" class="img-thumbnail mt-2 d-none" style="max-height: 200px" alt="Pratinjau foto baru">
-                    </div>
-
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-primary">Simpan Perubahan</button>
-                        <a href="{{ route('items.index') }}" class="btn btn-outline-secondary">Batal</a>
-                    </div>
-                </form>
+            <div>
+                <label for="category_id" class="field-label">Kategori</label>
+                <select id="category_id" name="category_id"
+                        @class(['field-input', 'border-red-500' => $errors->has('category_id')])>
+                    @foreach ($categories as $kategori)
+                        <option value="{{ $kategori->id }}"
+                                @selected(old('category_id', $item->category_id) == $kategori->id)>
+                            {{ $kategori->nama_kategori }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('category_id') <p class="field-error">{{ $message }}</p> @enderror
             </div>
-        </div>
+
+            <div>
+                <label for="deskripsi" class="field-label">Deskripsi / ciri-ciri</label>
+                <textarea id="deskripsi" name="deskripsi" rows="4"
+                          @class(['field-input', 'border-red-500' => $errors->has('deskripsi')])>{{ old('deskripsi', $item->deskripsi) }}</textarea>
+                @error('deskripsi') <p class="field-error">{{ $message }}</p> @enderror
+            </div>
+
+            <x-field name="lokasi" :label="$labelLokasi" :value="$item->lokasi" />
+
+            <x-field name="tanggal_kejadian" :label="$labelTanggal" type="date"
+                     :value="$item->tanggal_kejadian->toDateString()" :max="now()->toDateString()" />
+
+            <div>
+                <span class="field-label">Foto</span>
+
+                @if ($item->foto)
+                    <div class="mb-3">
+                        <img src="{{ asset('storage/' . $item->foto) }}" alt="Foto saat ini"
+                             class="max-h-40 rounded-lg border border-slate-200">
+                        <label class="mt-2 flex items-center gap-2 text-sm text-slate-600">
+                            <input type="checkbox" name="hapus_foto" value="1" @checked(old('hapus_foto'))
+                                   class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                            Hapus foto saat ini
+                        </label>
+                    </div>
+                @endif
+
+                <x-field name="foto" label="{{ $item->foto ? 'Ganti dengan foto baru (opsional)' : 'Unggah foto (opsional)' }}"
+                         type="file" accept="image/png,image/jpeg" hint="JPG atau PNG, maksimal 5 MB."
+                         class="file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100" />
+                <img id="preview" class="mt-3 hidden max-h-52 rounded-lg border border-slate-200" alt="Pratinjau foto baru">
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button class="btn btn-primary">Simpan Perubahan</button>
+                <a href="{{ route('items.index') }}" class="btn btn-outline">Batal</a>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -105,9 +82,9 @@
 
         if (file) {
             preview.src = URL.createObjectURL(file);
-            preview.classList.remove('d-none');
+            preview.classList.remove('hidden');
         } else {
-            preview.classList.add('d-none');
+            preview.classList.add('hidden');
         }
     });
 </script>

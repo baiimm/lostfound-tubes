@@ -3,34 +3,29 @@
 @section('title', 'Masuk')
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h4 class="mb-3">Masuk</h4>
-                <form method="POST" action="{{ route('login') }}">
-                    @csrf
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" name="email" value="{{ old('email') }}"
-                               class="form-control @error('email') is-invalid @enderror" required autofocus>
-                        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" required>
-                    </div>
-                    <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" name="remember" id="remember">
-                        <label class="form-check-label" for="remember">Ingat saya</label>
-                    </div>
-                    <button class="btn btn-primary w-100">Masuk</button>
-                </form>
-                <p class="text-center mt-3 mb-0 small">
-                    Belum punya akun? <a href="{{ route('register') }}">Daftar</a>
-                </p>
-            </div>
-        </div>
+<div class="mx-auto max-w-md">
+    <div class="card p-6 sm:p-8">
+        <h1 class="text-2xl font-semibold">Masuk</h1>
+        <p class="mb-6 mt-1 text-sm text-slate-500">Masuk untuk melapor dan mengklaim barang.</p>
+
+        <form method="POST" action="{{ route('login') }}" class="space-y-4">
+            @csrf
+
+            <x-field name="email" label="Email" type="email" required autofocus />
+            <x-field name="password" label="Password" type="password" required />
+
+            <label class="flex items-center gap-2 text-sm text-slate-600">
+                <input type="checkbox" name="remember" class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                Ingat saya
+            </label>
+
+            <button class="btn btn-primary w-full">Masuk</button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-slate-500">
+            Belum punya akun?
+            <a href="{{ route('register') }}" class="font-medium text-brand-600 hover:underline">Daftar</a>
+        </p>
     </div>
 </div>
 @endsection

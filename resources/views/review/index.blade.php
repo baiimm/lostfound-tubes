@@ -3,39 +3,39 @@
 @section('title', 'Verifikasi Klaim')
 
 @section('content')
-<h4 class="mb-3">Verifikasi Klaim</h4>
+<h1 class="mb-6 text-2xl font-semibold">Verifikasi Klaim</h1>
 
-<div class="card shadow-sm">
-    <div class="table-responsive">
-        <table class="table align-middle mb-0">
-            <thead class="table-light">
+<div class="card overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200">
+            <thead class="bg-slate-50">
                 <tr>
-                    <th>Tanggal</th>
-                    <th>Pengklaim</th>
-                    <th>Barang</th>
-                    <th>Status</th>
-                    <th></th>
+                    <th class="th">Tanggal</th>
+                    <th class="th">Pengklaim</th>
+                    <th class="th">Barang</th>
+                    <th class="th">Status</th>
+                    <th class="th"></th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-slate-100">
                 @forelse ($claims as $claim)
                     <tr>
-                        <td>{{ $claim->created_at->format('d M Y H:i') }}</td>
-                        <td>
-                            {{ $claim->user->name }}
-                            <div class="small text-muted">{{ $claim->user->nim ?? '-' }}</div>
+                        <td class="td whitespace-nowrap">{{ $claim->created_at->format('d M Y H:i') }}</td>
+                        <td class="td">
+                            <div class="font-medium">{{ $claim->user->name }}</div>
+                            <div class="text-xs text-slate-500">{{ $claim->user->nim ?? '-' }}</div>
                         </td>
-                        <td class="fw-semibold">{{ $claim->item->nama_barang }}</td>
-                        <td>@include('claims._status', ['status' => $claim->status_klaim])</td>
-                        <td class="text-end">
-                            <a href="{{ route('review.show', $claim) }}" class="btn btn-sm btn-primary">
+                        <td class="td font-semibold">{{ $claim->item->nama_barang }}</td>
+                        <td class="td">@include('claims._status', ['status' => $claim->status_klaim])</td>
+                        <td class="td text-right">
+                            <a href="{{ route('review.show', $claim) }}" class="btn btn-primary btn-sm">
                                 {{ $claim->status_klaim === 'menunggu' ? 'Tinjau' : 'Lihat' }}
                             </a>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted py-4">Belum ada klaim yang masuk.</td>
+                        <td colspan="5" class="px-4 py-10 text-center text-sm text-slate-500">Belum ada klaim yang masuk.</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -43,5 +43,5 @@
     </div>
 </div>
 
-<div class="mt-3">{{ $claims->links() }}</div>
+<div class="mt-6">{{ $claims->links() }}</div>
 @endsection

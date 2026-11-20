@@ -3,13 +3,10 @@
 @section('title', 'Dashboard Petugas')
 
 @section('content')
-<h4 class="mb-3">Dashboard Petugas Keamanan</h4>
-<div class="row g-3">
-    <div class="col-md-6">
-        @include('dashboard._stat', ['label' => 'Klaim menunggu verifikasi', 'value' => $klaimMenunggu])
-    </div>
-    <div class="col-md-6">
-        @include('dashboard._stat', ['label' => 'Barang temuan tersimpan', 'value' => $barangDisimpan])
-    </div>
+<h1 class="mb-6 text-2xl font-semibold">Dashboard Petugas Keamanan</h1>
+
+<div class="grid gap-4 sm:grid-cols-2">
+    @include('dashboard._stat', ['label' => 'Klaim menunggu verifikasi', 'value' => $klaimMenunggu])
+    @include('dashboard._stat', ['label' => 'Barang temuan tersimpan', 'value' => $barangDisimpan])
 </div>
 @endsection

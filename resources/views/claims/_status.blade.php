@@ -1,9 +1,9 @@
 @php
     $claimBadge = [
-        'menunggu' => ['warning', 'Menunggu verifikasi'],
-        'disetujui' => ['success', 'Disetujui'],
-        'ditolak' => ['danger', 'Ditolak'],
+        'menunggu' => ['badge-yellow', 'Menunggu verifikasi'],
+        'disetujui' => ['badge-green', 'Disetujui'],
+        'ditolak' => ['badge-red', 'Ditolak'],
     ];
-    [$warnaKlaim, $teksKlaim] = $claimBadge[$status];
+    [$kelasKlaim, $teksKlaim] = $claimBadge[$status];
 @endphp
-<span class="badge text-bg-{{ $warnaKlaim }}">{{ $teksKlaim }}</span>
+<span class="badge {{ $kelasKlaim }}">{{ $teksKlaim }}</span>

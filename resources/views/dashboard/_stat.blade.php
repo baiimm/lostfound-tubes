@@ -1,6 +1,4 @@
-<div class="card shadow-sm h-100">
-    <div class="card-body">
-        <div class="text-muted small">{{ $label }}</div>
-        <div class="display-6 fw-bold">{{ $value }}</div>
-    </div>
+<div class="card h-full p-5">
+    <div class="text-sm text-slate-500">{{ $label }}</div>
+    <div class="mt-1 text-3xl font-bold text-slate-900">{{ $value }}</div>
 </div>

@@ -3,30 +3,21 @@
 @section('title', 'Ubah Kategori')
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-lg-5">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h4 class="mb-3">Ubah Kategori</h4>
+<div class="mx-auto max-w-md">
+    <div class="card p-6 sm:p-8">
+        <h1 class="mb-6 text-2xl font-semibold">Ubah Kategori</h1>
 
-                <form method="POST" action="{{ route('admin.categories.update', $category) }}">
-                    @csrf
-                    @method('PUT')
+        <form method="POST" action="{{ route('admin.categories.update', $category) }}" class="space-y-4">
+            @csrf
+            @method('PUT')
 
-                    <div class="mb-3">
-                        <label class="form-label">Nama kategori</label>
-                        <input type="text" name="nama_kategori" value="{{ old('nama_kategori', $category->nama_kategori) }}"
-                               class="form-control @error('nama_kategori') is-invalid @enderror">
-                        @error('nama_kategori') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
+            <x-field name="nama_kategori" label="Nama kategori" :value="$category->nama_kategori" />
 
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-primary">Simpan Perubahan</button>
-                        <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-secondary">Batal</a>
-                    </div>
-                </form>
+            <div class="flex gap-2 pt-2">
+                <button class="btn btn-primary">Simpan Perubahan</button>
+                <a href="{{ route('admin.categories.index') }}" class="btn btn-outline">Batal</a>
             </div>
-        </div>
+        </form>
     </div>
 </div>
 @endsection

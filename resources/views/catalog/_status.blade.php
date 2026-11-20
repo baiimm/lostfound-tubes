@@ -1,10 +1,10 @@
 @php
     $statusBadge = [
-        'hilang' => ['danger', 'Hilang'],
-        'ditemukan' => ['success', 'Ditemukan'],
-        'proses_klaim' => ['warning', 'Proses klaim'],
-        'dikembalikan' => ['secondary', 'Dikembalikan'],
+        'hilang' => ['badge-red', 'Hilang'],
+        'ditemukan' => ['badge-green', 'Ditemukan'],
+        'proses_klaim' => ['badge-yellow', 'Proses klaim'],
+        'dikembalikan' => ['badge-gray', 'Dikembalikan'],
     ];
-    [$warnaStatus, $teksStatus] = $statusBadge[$status];
+    [$kelasStatus, $teksStatus] = $statusBadge[$status];
 @endphp
-<span class="badge text-bg-{{ $warnaStatus }}">{{ $teksStatus }}</span>
+<span class="badge {{ $kelasStatus }}">{{ $teksStatus }}</span>

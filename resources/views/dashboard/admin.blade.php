@@ -3,71 +3,47 @@
 @section('title', 'Dashboard Admin')
 
 @section('content')
-<h4 class="mb-3">Dashboard Admin</h4>
+<h1 class="mb-6 text-2xl font-semibold">Dashboard Admin</h1>
 
-<div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3">
-        @include('dashboard._stat', ['label' => 'Total pengguna', 'value' => $totalUser])
-    </div>
-    <div class="col-6 col-lg-3">
-        @include('dashboard._stat', ['label' => 'Total laporan', 'value' => $totalLaporan])
-    </div>
-    <div class="col-6 col-lg-3">
-        @include('dashboard._stat', ['label' => 'Kategori barang', 'value' => $totalKategori])
-    </div>
-    <div class="col-6 col-lg-3">
-        @include('dashboard._stat', ['label' => 'Klaim menunggu verifikasi', 'value' => $klaimMenunggu])
-    </div>
+<div class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    @include('dashboard._stat', ['label' => 'Total pengguna', 'value' => $totalUser])
+    @include('dashboard._stat', ['label' => 'Total laporan', 'value' => $totalLaporan])
+    @include('dashboard._stat', ['label' => 'Kategori barang', 'value' => $totalKategori])
+    @include('dashboard._stat', ['label' => 'Klaim menunggu verifikasi', 'value' => $klaimMenunggu])
 </div>
 
 @if ($totalLaporan === 0)
-    <div class="alert alert-info">Belum ada laporan, jadi grafik masih kosong.</div>
+    <div class="alert alert-info mb-6">Belum ada laporan, jadi grafik masih kosong.</div>
 @endif
 
-<div class="row g-3 mb-3">
-    <div class="col-lg-5">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h6 class="text-muted">Laporan per status</h6>
-                <div style="position: relative; height: 280px">
-                    <canvas id="chartStatus"></canvas>
-                </div>
-            </div>
+<div class="mb-4 grid gap-4 lg:grid-cols-5">
+    <div class="card p-5 lg:col-span-2">
+        <h2 class="mb-3 text-sm font-medium text-slate-500">Laporan per status</h2>
+        <div class="relative h-72">
+            <canvas id="chartStatus"></canvas>
         </div>
     </div>
 
-    <div class="col-lg-7">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h6 class="text-muted">Laporan per kategori</h6>
-                <div style="position: relative; height: 280px">
-                    <canvas id="chartKategori"></canvas>
-                </div>
-            </div>
+    <div class="card p-5 lg:col-span-3">
+        <h2 class="mb-3 text-sm font-medium text-slate-500">Laporan per kategori</h2>
+        <div class="relative h-72">
+            <canvas id="chartKategori"></canvas>
         </div>
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-7">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h6 class="text-muted">Tren laporan 6 bulan terakhir</h6>
-                <div style="position: relative; height: 280px">
-                    <canvas id="chartTren"></canvas>
-                </div>
-            </div>
+<div class="grid gap-4 lg:grid-cols-5">
+    <div class="card p-5 lg:col-span-3">
+        <h2 class="mb-3 text-sm font-medium text-slate-500">Tren laporan 6 bulan terakhir</h2>
+        <div class="relative h-72">
+            <canvas id="chartTren"></canvas>
         </div>
     </div>
 
-    <div class="col-lg-5">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h6 class="text-muted">5 lokasi paling sering dilaporkan</h6>
-                <div style="position: relative; height: 280px">
-                    <canvas id="chartLokasi"></canvas>
-                </div>
-            </div>
+    <div class="card p-5 lg:col-span-2">
+        <h2 class="mb-3 text-sm font-medium text-slate-500">5 lokasi paling sering dilaporkan</h2>
+        <div class="relative h-72">
+            <canvas id="chartLokasi"></canvas>
         </div>
     </div>
 </div>
@@ -97,7 +73,7 @@
         type: 'bar',
         data: {
             labels: grafikKategori.labels,
-            datasets: [{ label: 'Jumlah laporan', data: grafikKategori.data, backgroundColor: '#0d6efd' }]
+            datasets: [{ label: 'Jumlah laporan', data: grafikKategori.data, backgroundColor: '#800000' }]
         },
         options: {
             maintainAspectRatio: false,
@@ -128,7 +104,7 @@
         type: 'bar',
         data: {
             labels: grafikLokasi.labels,
-            datasets: [{ label: 'Jumlah laporan', data: grafikLokasi.data, backgroundColor: '#6f42c1' }]
+            datasets: [{ label: 'Jumlah laporan', data: grafikLokasi.data, backgroundColor: '#c84a4a' }]
         },
         options: {
             indexAxis: 'y',
