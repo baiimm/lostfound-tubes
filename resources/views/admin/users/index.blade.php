@@ -58,7 +58,7 @@
                 @forelse ($users as $p)
                     <tr>
                         <td class="td font-semibold">{{ $p->name }}</td>
-                        <td class="td">{{ $p->nim ?? '-' }}</td>
+                        <td class="td">{{ $p->nim ?? '-' }}{{ $p->prodi ? ', ' . $p->prodi : '' }}</td>
                         <td class="td">{{ $p->email }}</td>
                         <td class="td"><span class="badge {{ $badgeRole[$p->role] }}">{{ $p->role }}</span></td>
                         <td class="td">

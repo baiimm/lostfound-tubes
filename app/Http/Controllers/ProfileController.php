@@ -20,6 +20,7 @@ class ProfileController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:100',
             'nim' => 'nullable|string|max:20',
+            'prodi' => 'nullable|string|max:100',
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'no_hp' => 'nullable|string|max:20',
             'current_password' => ['nullable', 'required_with:password', 'current_password'],

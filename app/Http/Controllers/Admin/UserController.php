@@ -47,6 +47,7 @@ class UserController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:100',
             'nim' => 'nullable|string|max:20',
+            'prodi' => 'nullable|string|max:100',
             'email' => 'required|email|max:255|unique:users,email',
             'no_hp' => 'nullable|string|max:20',
             'role' => 'required|in:mahasiswa,petugas,admin',
@@ -73,6 +74,7 @@ class UserController extends Controller
         $rules = [
             'name' => 'required|string|max:100',
             'nim' => 'nullable|string|max:20',
+            'prodi' => 'nullable|string|max:100',
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'no_hp' => 'nullable|string|max:20',
             'password' => 'nullable|min:8|confirmed',

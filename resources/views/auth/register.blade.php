@@ -13,6 +13,7 @@
 
             <x-field name="name" label="Nama lengkap" />
             <x-field name="nim" label="NIM" />
+            <x-field name="prodi" label="Program studi / jurusan" />
             <x-field name="email" label="Email" type="email" />
             <x-field name="no_hp" label="No. HP (opsional)" />
             <x-field name="password" label="Password (minimal 8 karakter)" type="password" />

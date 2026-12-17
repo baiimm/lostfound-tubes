@@ -19,6 +19,7 @@ class AuthController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:100',
             'nim' => 'required|string|max:20',
+            'prodi' => 'required|string|max:100',
             'email' => 'required|email|unique:users,email',
             'no_hp' => 'nullable|string|max:20',
             'password' => 'required|min:8|confirmed',
@@ -27,6 +28,7 @@ class AuthController extends Controller
         $user = User::create([
             'name' => $data['name'],
             'nim' => $data['nim'],
+            'prodi' => $data['prodi'],
             'email' => $data['email'],
             'no_hp' => $data['no_hp'] ?? null,
             'password' => Hash::make($data['password']),

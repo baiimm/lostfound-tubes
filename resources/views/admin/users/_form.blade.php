@@ -11,6 +11,7 @@
 
 <x-field name="name" label="Nama lengkap" :value="$user->name" />
 <x-field name="nim" label="NIM (opsional untuk petugas dan admin)" :value="$user->nim" />
+<x-field name="prodi" label="Program studi / jurusan (opsional)" :value="$user->prodi" />
 <x-field name="email" label="Email" type="email" :value="$user->email" />
 <x-field name="no_hp" label="No. HP (opsional)" :value="$user->no_hp" />
 

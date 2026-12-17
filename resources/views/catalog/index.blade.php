@@ -67,18 +67,16 @@
 
 <p class="mb-3 text-sm text-slate-500">Menampilkan {{ $items->total() }} laporan</p>
 
-<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     @forelse ($items as $item)
-        <a href="{{ route('catalog.show', $item) }}"
-           class="card group flex flex-col overflow-hidden transition hover:shadow-md">
+        <a href="{{ route('catalog.show', $item) }}" class="tag group">
             @if ($item->foto)
-                <img src="{{ asset('storage/' . $item->foto) }}" alt="{{ $item->nama_barang }}"
-                     class="h-44 w-full object-cover">
+                <img src="{{ asset('storage/' . $item->foto) }}" alt="{{ $item->nama_barang }}" class="tag-foto">
             @else
-                <div class="flex h-44 items-center justify-center bg-slate-100 text-sm text-slate-400">Tanpa foto</div>
+                <div class="flex h-48 items-center justify-center bg-ink text-sm text-neutral-300">Tanpa foto</div>
             @endif
 
-            <div class="flex flex-1 flex-col p-4">
+            <div class="tag-sobek flex flex-1 flex-col p-5">
                 <div class="mb-1 flex items-start justify-between gap-2">
                     <h2 class="font-semibold text-slate-900 group-hover:text-brand-700">{{ $item->nama_barang }}</h2>
                     @include('catalog._status', ['status' => $item->status])

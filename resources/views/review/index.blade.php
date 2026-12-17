@@ -23,7 +23,7 @@
                         <td class="td whitespace-nowrap">{{ $claim->created_at->format('d M Y H:i') }}</td>
                         <td class="td">
                             <div class="font-medium">{{ $claim->user->name }}</div>
-                            <div class="text-xs text-slate-500">{{ $claim->user->nim ?? '-' }}</div>
+                            <div class="text-xs text-slate-500">{{ $claim->user->nim ?? '-' }}{{ $claim->user->prodi ? ', ' . $claim->user->prodi : '' }}</div>
                         </td>
                         <td class="td font-semibold">{{ $claim->item->nama_barang }}</td>
                         <td class="td">@include('claims._status', ['status' => $claim->status_klaim])</td>

@@ -48,7 +48,7 @@
                 <dd class="col-span-2">{{ $claim->user->name }}</dd>
 
                 <dt class="font-medium text-slate-500">NIM</dt>
-                <dd class="col-span-2">{{ $claim->user->nim ?? '-' }}</dd>
+                <dd class="col-span-2">{{ $claim->user->nim ?? '-' }}{{ $claim->user->prodi ? ', ' . $claim->user->prodi : '' }}</dd>
 
                 <dt class="font-medium text-slate-500">No. HP</dt>
                 <dd class="col-span-2">{{ $claim->user->no_hp ?? '-' }}</dd>
